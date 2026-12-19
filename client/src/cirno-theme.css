@@ -1,0 +1,307 @@
+/* ==========================================================================
+   Cirno · Ice Fairy Theme — 东方Project 琪露诺主题
+   Accent: #66ccff (Cirno ice blue)
+   Background: two-color gradient
+     light → #cdeeff (ice blue) → #f7fcff (snow white)
+     dark  → #06182b (midnight blue) → #0f4d7a (ice lake blue)
+   ========================================================================== */
+
+:root {
+  --cirno-bg-from: #cdeeff;
+  --cirno-bg-to: #f7fcff;
+
+  --cirno-border: rgba(11, 53, 84, 0.1);
+  --cirno-border-strong: rgba(102, 204, 255, 0.62);
+  --cirno-glow: rgba(102, 204, 255, 0.3);
+
+  --cirno-card-bg: rgba(255, 255, 255, 0.74);
+  --cirno-card-shadow: 0 14px 40px rgba(30, 120, 180, 0.14);
+  --cirno-nav-bg: rgba(255, 255, 255, 0.78);
+  --cirno-nav-shadow: 0 10px 30px rgba(30, 120, 180, 0.2);
+
+  --cirno-hero-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.86) 0%, rgba(191, 233, 255, 0.66) 100%);
+  --cirno-hero-border: rgba(102, 204, 255, 0.62);
+  --cirno-hero-shadow: 0 18px 50px rgba(30, 120, 180, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --cirno-hero-title: #0b3554;
+  --cirno-hero-sub: #2d5f80;
+  --cirno-hero-eyebrow: #1479b8;
+  --cirno-flake: rgba(40, 140, 200, 0.3);
+
+  /* Rin runtime palette (light) */
+  --rin-canvas-rgb: 205 238 255;
+  --rin-surface-rgb: 255 255 255;
+  --rin-surface-muted-rgb: 224 244 255;
+  --rin-surface-hover-rgb: 207 236 255;
+  --rin-surface-active-rgb: 184 226 252;
+  --rin-text-rgb: 11 53 84;
+  --rin-text-muted-rgb: 61 107 138;
+  --rin-border-rgb: 11 53 84;
+  --rin-overlay-color: rgb(7 30 50 / 0.55);
+}
+
+[data-color-mode="dark"] {
+  --cirno-bg-from: #06182b;
+  --cirno-bg-to: #0f4d7a;
+
+  --cirno-border: rgba(102, 204, 255, 0.16);
+  --cirno-border-strong: rgba(102, 204, 255, 0.5);
+  --cirno-glow: rgba(102, 204, 255, 0.28);
+
+  --cirno-card-bg: rgba(9, 34, 56, 0.66);
+  --cirno-card-shadow: 0 18px 50px rgba(0, 12, 24, 0.45);
+  --cirno-nav-bg: rgba(9, 34, 56, 0.72);
+  --cirno-nav-shadow: 0 10px 34px rgba(0, 10, 22, 0.5), 0 0 24px rgba(102, 204, 255, 0.18);
+
+  --cirno-hero-bg: linear-gradient(135deg, rgba(15, 62, 98, 0.78) 0%, rgba(7, 28, 48, 0.72) 100%);
+  --cirno-hero-border: rgba(102, 204, 255, 0.35);
+  --cirno-hero-shadow: 0 22px 60px rgba(0, 10, 22, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --cirno-hero-title: #f2fbff;
+  --cirno-hero-sub: #b9ddf5;
+  --cirno-hero-eyebrow: #66ccff;
+  --cirno-flake: rgba(102, 204, 255, 0.32);
+
+  /* Rin runtime palette (dark) */
+  --rin-canvas-rgb: 6 24 43;
+  --rin-surface-rgb: 10 34 54;
+  --rin-surface-muted-rgb: 18 56 86;
+  --rin-surface-hover-rgb: 28 78 114;
+  --rin-surface-active-rgb: 38 98 138;
+  --rin-text-rgb: 240 250 255;
+  --rin-text-muted-rgb: 185 221 245;
+  --rin-border-rgb: 102 204 255;
+  --rin-overlay-color: rgb(3 14 26 / 0.72);
+}
+
+/* Keep light mode readable: use a deeper ice blue for text/buttons.
+   Dark mode keeps the configured #66ccff from applyThemeColor(). */
+[data-color-mode="light"] {
+  --theme-rgb: 20 121 184 !important;
+  --theme-hover-rgb: 15 102 158 !important;
+  --theme-active-rgb: 12 85 133 !important;
+}
+
+/* Initial paint before the app sets data-color-mode */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-color-mode]) {
+    --cirno-bg-from: #06182b;
+    --cirno-bg-to: #0f4d7a;
+    --cirno-border: rgba(102, 204, 255, 0.16);
+    --cirno-card-bg: rgba(9, 34, 56, 0.66);
+    --cirno-nav-bg: rgba(9, 34, 56, 0.72);
+    --cirno-hero-bg: linear-gradient(135deg, rgba(15, 62, 98, 0.78) 0%, rgba(7, 28, 48, 0.72) 100%);
+    --cirno-hero-border: rgba(102, 204, 255, 0.35);
+    --cirno-hero-title: #f2fbff;
+    --cirno-hero-sub: #b9ddf5;
+    --cirno-hero-eyebrow: #66ccff;
+    --rin-text-rgb: 240 250 255;
+    --rin-text-muted-rgb: 185 221 245;
+  }
+}
+
+/* ---------- page background: two-color gradient ---------- */
+
+html {
+  background-color: var(--cirno-bg-to);
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(155deg, var(--cirno-bg-from) 0%, var(--cirno-bg-to) 100%) fixed !important;
+  background-color: var(--cirno-bg-to) !important;
+  color: rgb(var(--rin-text-rgb));
+}
+
+#root {
+  position: relative;
+  min-height: 100vh;
+}
+
+::selection {
+  background: rgba(102, 204, 255, 0.35);
+}
+
+/* ---------- glass surfaces ---------- */
+
+.bg-w.rounded-2xl,
+.bg-w.rounded-\[28px\] {
+  background-color: var(--cirno-card-bg) !important;
+  border: 1px solid var(--cirno-border);
+  box-shadow: var(--cirno-card-shadow);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  backdrop-filter: blur(14px) saturate(1.15);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+a > .bg-w.rounded-2xl:hover,
+.bg-w.rounded-2xl.bg-button:hover {
+  border-color: var(--cirno-border-strong);
+  box-shadow: 0 20px 55px var(--cirno-glow), var(--cirno-card-shadow);
+  transform: translateY(-2px);
+}
+
+.bg-w.rounded-full {
+  background-color: var(--cirno-nav-bg) !important;
+  border: 1px solid var(--cirno-border);
+  border-color: var(--cirno-border) !important;
+  box-shadow: var(--cirno-nav-shadow) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+}
+
+/* On bright ice-blue buttons in dark mode, dark ink reads much better than white */
+[data-color-mode="dark"] .bg-theme.text-white {
+  color: #04263d !important;
+  font-weight: 600;
+}
+
+/* ---------- homepage hero ---------- */
+
+.cirno-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  padding: clamp(1.25rem, 2.6vw, 2.25rem) clamp(1.25rem, 3vw, 2.5rem);
+  border-radius: 1.75rem;
+  border: 1px solid var(--cirno-hero-border);
+  background: var(--cirno-hero-bg);
+  box-shadow: var(--cirno-hero-shadow);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.cirno-hero__main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  min-width: 0;
+}
+
+.cirno-hero__badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 9999px;
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #05304c;
+  background: linear-gradient(145deg, #e8f9ff 0%, #66ccff 100%);
+  box-shadow: 0 8px 24px rgba(102, 204, 255, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.65);
+}
+
+.cirno-hero__text {
+  min-width: 0;
+}
+
+.cirno-hero__eyebrow {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cirno-hero-eyebrow);
+}
+
+.cirno-hero__title {
+  margin: 0.35rem 0 0;
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  color: var(--cirno-hero-title);
+}
+
+.cirno-hero__sub {
+  margin: 0.45rem 0 0;
+  font-size: 0.92rem;
+  color: var(--cirno-hero-sub);
+}
+
+.cirno-hero__flakes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cirno-hero__flake {
+  position: absolute;
+  color: var(--cirno-flake);
+  line-height: 1;
+  user-select: none;
+}
+
+.cirno-hero__flake--a {
+  top: 14%;
+  right: 9%;
+  font-size: 3.2rem;
+  animation: cirno-float 7s ease-in-out infinite;
+}
+
+.cirno-hero__flake--b {
+  bottom: 10%;
+  right: 24%;
+  font-size: 1.6rem;
+  opacity: 0.7;
+  animation: cirno-float 5.5s ease-in-out infinite reverse;
+}
+
+.cirno-hero__flake--c {
+  top: 18%;
+  right: 33%;
+  font-size: 1.2rem;
+  opacity: 0.5;
+  animation: cirno-float 6.5s ease-in-out infinite;
+}
+
+@keyframes cirno-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(8deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .cirno-hero__badge {
+    width: 2.9rem;
+    height: 2.9rem;
+    font-size: 1.35rem;
+  }
+
+  .cirno-hero__flake--a {
+    right: 4%;
+    font-size: 2.4rem;
+  }
+
+  .cirno-hero__flake--b {
+    right: 18%;
+  }
+
+  .cirno-hero__flake--c {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cirno-hero__flake {
+    animation: none !important;
+  }
+
+  .bg-w.rounded-2xl,
+  .bg-w.rounded-\[28px\] {
+    transition: none;
+  }
+}

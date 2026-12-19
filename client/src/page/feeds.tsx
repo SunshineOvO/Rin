@@ -79,6 +79,23 @@ export function FeedsPage() {
             </Helmet>
             <Waiting for={feeds.draft.size + feeds.normal.size + feeds.unlisted.size > 0 || status === 'idle'}>
                 <main className="w-full flex flex-col justify-center items-center mb-8">
+                    {listState === 'normal' && page === 1 && (
+                        <section className="cirno-hero wauto ani-show" aria-label="琪露诺主题欢迎横幅">
+                            <div className="cirno-hero__main">
+                                <div className="cirno-hero__badge" aria-hidden="true">⑨</div>
+                                <div className="cirno-hero__text">
+                                    <p className="cirno-hero__eyebrow">ICE FAIRY · 冰之妖精</p>
+                                    <h1 className="cirno-hero__title">琪露诺的冰晶小屋</h1>
+                                    <p className="cirno-hero__sub">冻住脑袋的冷笑话，和一点冰晶般的日常。</p>
+                                </div>
+                            </div>
+                            <div className="cirno-hero__flakes" aria-hidden="true">
+                                <span className="cirno-hero__flake cirno-hero__flake--a">❄</span>
+                                <span className="cirno-hero__flake cirno-hero__flake--b">❅</span>
+                                <span className="cirno-hero__flake cirno-hero__flake--c">❆</span>
+                            </div>
+                        </section>
+                    )}
                     <div className="wauto text-start text-black dark:text-white py-4 text-4xl font-bold">
                         <p>
                             {listState === 'draft' ? t('draft_bin') : listState === 'normal' ? t('article.title') : t('unlisted')}
