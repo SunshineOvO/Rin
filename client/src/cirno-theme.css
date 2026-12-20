@@ -189,24 +189,32 @@ a > .bg-w.rounded-2xl:hover,
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 3.6rem;
-  height: 3.6rem;
+  width: 4.6rem;
+  height: 4.6rem;
   overflow: hidden;
   border-radius: 9999px;
-  font-size: 1.7rem;
+  font-size: 2.9rem;
   font-weight: 800;
   line-height: 1;
-  color: #05304c;
-  background: linear-gradient(145deg, #e8f9ff 0%, #66ccff 100%);
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.65), 0 8px 24px rgba(102, 204, 255, 0.45);
+  color: #0b4a7e;
+  background: linear-gradient(145deg, #f2fbff 0%, #b9e6ff 100%);
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 1px rgba(102, 204, 255, 0.35), 0 10px 28px rgba(102, 204, 255, 0.5), inset 0 0 12px rgba(102, 204, 255, 0.25);
 }
 
-.cirno-hero__badge img {
+.cirno-hero__badge-flake {
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: inherit;
+  line-height: 1;
+  animation: cirno-spin 8s linear infinite;
+}
+
+@keyframes cirno-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .cirno-hero__text {
@@ -285,9 +293,9 @@ a > .bg-w.rounded-2xl:hover,
 
 @media (max-width: 640px) {
   .cirno-hero__badge {
-    width: 2.9rem;
-    height: 2.9rem;
-    font-size: 1.35rem;
+    width: 3.7rem;
+    height: 3.7rem;
+    font-size: 2.3rem;
   }
 
   .cirno-hero__flake--a {
@@ -306,6 +314,10 @@ a > .bg-w.rounded-2xl:hover,
 
 @media (prefers-reduced-motion: reduce) {
   .cirno-hero__flake {
+    animation: none !important;
+  }
+
+  .cirno-hero__badge-flake {
     animation: none !important;
   }
 

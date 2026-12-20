@@ -83,11 +83,7 @@ export function FeedsPage() {
                         <section className="cirno-hero wauto ani-show" aria-label="晴露诺主题欢迎横幅">
                             <div className="cirno-hero__main">
                                 <div className="cirno-hero__badge" aria-hidden="true">
-                                    {siteConfig.avatar ? (
-                                        <img src={siteConfig.avatar} alt="" referrerPolicy="no-referrer" />
-                                    ) : (
-                                        "⑨"
-                                    )}
+                                    <span className="cirno-hero__badge-flake">❄</span>
                                 </div>
                                 <div className="cirno-hero__text">
                                     <p className="cirno-hero__eyebrow">ICE FAIRY · 冰之妖精</p>
