@@ -191,13 +191,22 @@ a > .bg-w.rounded-2xl:hover,
   flex: none;
   width: 3.6rem;
   height: 3.6rem;
+  overflow: hidden;
   border-radius: 9999px;
   font-size: 1.7rem;
   font-weight: 800;
   line-height: 1;
   color: #05304c;
   background: linear-gradient(145deg, #e8f9ff 0%, #66ccff 100%);
-  box-shadow: 0 8px 24px rgba(102, 204, 255, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.65);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.65), 0 8px 24px rgba(102, 204, 255, 0.45);
+}
+
+.cirno-hero__badge img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
 }
 
 .cirno-hero__text {

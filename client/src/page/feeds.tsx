@@ -80,12 +80,18 @@ export function FeedsPage() {
             <Waiting for={feeds.draft.size + feeds.normal.size + feeds.unlisted.size > 0 || status === 'idle'}>
                 <main className="w-full flex flex-col justify-center items-center mb-8">
                     {listState === 'normal' && page === 1 && (
-                        <section className="cirno-hero wauto ani-show" aria-label="琪露诺主题欢迎横幅">
+                        <section className="cirno-hero wauto ani-show" aria-label="晴露诺主题欢迎横幅">
                             <div className="cirno-hero__main">
-                                <div className="cirno-hero__badge" aria-hidden="true">⑨</div>
+                                <div className="cirno-hero__badge" aria-hidden="true">
+                                    {siteConfig.avatar ? (
+                                        <img src={siteConfig.avatar} alt="" referrerPolicy="no-referrer" />
+                                    ) : (
+                                        "⑨"
+                                    )}
+                                </div>
                                 <div className="cirno-hero__text">
                                     <p className="cirno-hero__eyebrow">ICE FAIRY · 冰之妖精</p>
-                                    <h1 className="cirno-hero__title">琪露诺的冰晶小屋</h1>
+                                    <h1 className="cirno-hero__title">晴露诺的冰晶小屋</h1>
                                     <p className="cirno-hero__sub">冻住脑袋的冷笑话，和一点冰晶般的日常。</p>
                                 </div>
                             </div>
